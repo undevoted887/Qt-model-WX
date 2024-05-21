@@ -745,7 +745,7 @@ border-color: rgb(199, 200, 194);</string>
               <number>10</number>
              </property>
              <property name="currentIndex">
-              <number>0</number>
+              <number>1</number>
              </property>
              <widget class="QWidget" name="page">
               <property name="autoFillBackground">
@@ -1009,39 +1009,6 @@ QPushButton:pressed {
            <property name="spacing">
             <number>0</number>
            </property>
-           <item row="4" column="0">
-            <widget class="SendTextEdit" name="textEdit_send">
-             <property name="minimumSize">
-              <size>
-               <width>0</width>
-               <height>0</height>
-              </size>
-             </property>
-             <property name="maximumSize">
-              <size>
-               <width>16777215</width>
-               <height>16777215</height>
-              </size>
-             </property>
-             <property name="font">
-              <font>
-               <family>新宋体</family>
-               <pointsize>12</pointsize>
-              </font>
-             </property>
-             <property name="styleSheet">
-              <string notr="true">background-color: rgb(255, 255, 255);
-border: none; /* no border for a flat push button */
-</string>
-             </property>
-             <property name="verticalScrollBarPolicy">
-              <enum>Qt::ScrollBarAlwaysOff</enum>
-             </property>
-             <property name="horizontalScrollBarPolicy">
-              <enum>Qt::ScrollBarAlwaysOff</enum>
-             </property>
-            </widget>
-           </item>
            <item row="0" column="0">
             <widget class="QWidget" name="widget_4" native="true">
              <property name="minimumSize">
@@ -1206,6 +1173,39 @@ QPushButton:pressed {
              </widget>
             </widget>
            </item>
+           <item row="4" column="0">
+            <widget class="SendTextEdit" name="textEdit_send">
+             <property name="minimumSize">
+              <size>
+               <width>0</width>
+               <height>0</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>16777215</width>
+               <height>16777215</height>
+              </size>
+             </property>
+             <property name="font">
+              <font>
+               <family>新宋体</family>
+               <pointsize>12</pointsize>
+              </font>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">background-color: rgb(255, 255, 255);
+border: none; /* no border for a flat push button */
+</string>
+             </property>
+             <property name="verticalScrollBarPolicy">
+              <enum>Qt::ScrollBarAlwaysOff</enum>
+             </property>
+             <property name="horizontalScrollBarPolicy">
+              <enum>Qt::ScrollBarAlwaysOff</enum>
+             </property>
+            </widget>
+           </item>
           </layout>
          </widget>
         </item>
@@ -1225,7 +1225,7 @@ QPushButton:pressed {
   <customwidget>
    <class>SendTextEdit</class>
    <extends>QTextEdit</extends>
-   <header>sendtextedit.h</header>
+   <header location="global">sendtextedit.h</header>
   </customwidget>
  </customwidgets>
  <resources>
