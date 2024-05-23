@@ -151,8 +151,6 @@ void FriendItem::showInfoWidget()
     timer->stop();
     widget->show();
         //qDebug() << "x:" << StringTool::Int2QStr(globalPos.x()) << "y:" << StringTool::Int2QStr(globalPos.y());
-
-
 }
 
 void FriendItem::closeInfoWidget()

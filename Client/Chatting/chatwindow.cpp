@@ -64,8 +64,8 @@ void ChatWindow::pushMsg(const QString& msg, int flag)
     ui->textEdit->append("");
     QScrollBar*bar = ui->textEdit->verticalScrollBar();
     bar->setValue(bar->maximum());
-
 }
+
 #define textBrowser ui->textEdit
 // 发送文本消息
 void ChatWindow::sendMessage(const QString &text, int flag) {
@@ -90,7 +90,6 @@ void ChatWindow::sendMessage(const QString &text, int flag) {
     textBrowser->verticalScrollBar()->setValue(textBrowser->verticalScrollBar()->maximum()); // 自动滚动到底部
     qDebug() << "send message";
 }
-
 
 // 发送图片消息
 void ChatWindow::sendImage(const QString &imagePath,int flag) {
@@ -129,7 +128,6 @@ void ChatWindow::sendFile(const QString &fileName, const QString &filePath,int f
             .arg(filePath,alignment,fileName);
     textBrowser->insertHtml(fileHtml);
     textBrowser->verticalScrollBar()->setValue(textBrowser->verticalScrollBar()->maximum()); // 自动滚动到底部
-
 }
 
 void ChatWindow::sendImages(const QList<QString>& base64Images, int flag) {
@@ -186,7 +184,6 @@ void ChatWindow::sendImages(const QList<QString>& base64Images, int flag) {
     qDebug() << "send images";
 }
 
-
 void ChatWindow::sendContentFromInput(const QString& htmlContent, int flag) {
     // 设置textBrowser光标到最后
     QTextCursor cursor = textBrowser->textCursor();
@@ -216,43 +213,3 @@ void ChatWindow::sendContentFromInput(const QString& htmlContent, int flag) {
     textBrowser->verticalScrollBar()->setValue(textBrowser->verticalScrollBar()->maximum()); // 自动滚动到底部
     qDebug() << "send content from input";
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

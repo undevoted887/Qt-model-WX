@@ -115,7 +115,6 @@ void SendTextEdit::keyPressEvent(QKeyEvent* event)
         // 调用父类的方法
         QTextEdit::keyPressEvent(event);
     }
-
 }
 
 void SendTextEdit::mouseDoubleClickEvent(QMouseEvent* event)
@@ -163,7 +162,3 @@ void SendTextEdit::mouseDoubleClickEvent(QMouseEvent* event)
     }
     QTextEdit::mouseDoubleClickEvent(event);
 }
-
-
-
-

@@ -1218,14 +1218,14 @@ border: none; /* no border for a flat push button */
  </widget>
  <customwidgets>
   <customwidget>
-   <class>FriendIconLabel</class>
-   <extends>QLabel</extends>
-   <header location="global">friendiconlabel.h</header>
-  </customwidget>
-  <customwidget>
    <class>SendTextEdit</class>
    <extends>QTextEdit</extends>
    <header location="global">sendtextedit.h</header>
+  </customwidget>
+  <customwidget>
+   <class>FriendIconLabel</class>
+   <extends>QLabel</extends>
+   <header location="global">friendiconlabel.h</header>
   </customwidget>
  </customwidgets>
  <resources>

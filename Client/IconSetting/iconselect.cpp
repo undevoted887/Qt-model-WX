@@ -17,7 +17,6 @@ IconSelect::IconSelect(QWidget *parent) :
         item->setSizeHint(QSize(100, 100));
         item->setFlags(item->flags() & ~Qt::ItemIsDragEnabled);
     }
-
 }
 
 IconSelect::~IconSelect()

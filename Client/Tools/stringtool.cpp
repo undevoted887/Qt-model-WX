@@ -147,7 +147,3 @@ QList<QPair<QString, QImage>> StringTool::extractContent(const QString& html) {
 
     return contentList;
 }
-
-
-
-

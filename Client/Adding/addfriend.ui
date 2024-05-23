@@ -14,7 +14,7 @@
    <string>查找</string>
   </property>
   <property name="windowIcon">
-   <iconset resource="src.qrc">
+   <iconset resource="../src.qrc">
     <normaloff>:/pic/src/wechat2.png</normaloff>:/pic/src/wechat2.png</iconset>
   </property>
   <property name="layoutDirection">
@@ -142,7 +142,7 @@
   </widget>
  </widget>
  <resources>
-  <include location="src.qrc"/>
+  <include location="../src.qrc"/>
  </resources>
  <connections/>
 </ui>
