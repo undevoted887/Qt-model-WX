@@ -1,37 +1,45 @@
-# ChatForge
+# 迅聊
 
-#### 介绍
-一款基于Qt的网络聊天室，高仿wechat
+一款基于Qt的网络聊天室，高仿WeChat。
 
-#### 软件架构
-软件架构说明
+采用QT6制作客户端，Linux C++实现后端。为用户提供了一个即时聊天平台
 
+## 登录页面
 
-#### 安装教程
+![login](image/login.png)
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+## 注册页面
 
-#### 使用说明
+![register](image/register.png)
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+## 用户聊天页面
 
-#### 参与贡献
+![user_chat](image/user_chat.png)
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+## 群聊页面
 
+![group_chat](image/group_chat.png)
 
-#### 特技
+## 好友申请
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+![friend_request1](image/friend_request1.png)
+
+![friend_request2](image/friend_request2.png)
+
+## 群聊申请
+
+![group_request1](image/group_request1.png)
+
+![group_request2](image/group_request2.png)
+
+## 选择头像
+
+![select_avatar](image/select_avatar.png)
+
+## 发送表情
+
+![send_expression](image/send_expression.png)
+
+## 图片预览
+
+![image_preview](image/image_preview.png)
