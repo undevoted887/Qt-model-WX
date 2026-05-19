@@ -6,7 +6,7 @@ void taskThread(int clientFd)
 	try
 	{
 		printf("-------------------- new connect --------------------\n");		
-		Session session(clientFd);
+		Session session(clientFd);	//实例化一个session 绑定fd
 		json msg;
 		while (1)
 		{

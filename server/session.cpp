@@ -31,7 +31,7 @@ int Session::handleMsg(json msg)
     //LOGINFO("handleMsg command:%s\n", cmd.c_str());
     switch (cmd)
     {
-         case cmd_regist:
+         case cmd_regist:  //注册消息
             {
                 string account = msg.at("account");
                 string password = msg.at("password");
@@ -48,7 +48,7 @@ int Session::handleMsg(json msg)
             break;
             }   
         
-        case cmd_login:
+        case cmd_login: //登录消息
         {
             string account = msg.at("account");
             string password = msg.at("password");
@@ -63,13 +63,13 @@ int Session::handleMsg(json msg)
            }
            break;
         }
-        case cmd_friend_search:
+        case cmd_friend_search: //好友查找消息
         {
             string info = msg.at("search-info");
             CommandHandler::Search(info, this);
             break;
         }
-        case cmd_add_friend_request:
+        case cmd_add_friend_request:    //添加好友请求
         {
             int sender = msg.at("sender");
             int account = msg.at("account");
@@ -78,7 +78,7 @@ int Session::handleMsg(json msg)
             CommandHandler::AddFriendRequest(info,account,msg1, this);
         }
         break;
-        case cmd_add_friend_response:
+        case cmd_add_friend_response:  //添加好友响应
         {
             int sender = msg.at("sender");
             int account = msg.at("account");
@@ -104,14 +104,14 @@ int Session::handleMsg(json msg)
             break;
         }
         break;
-        case cmd_friend_list:
+        case cmd_friend_list:       //好友列表
         {
             usleep(400000);
             int account = msg.at("account");
             CommandHandler::FriendList(account, this);
             break;
         }
-        case cmd_friend_chat:
+        case cmd_friend_chat:       //好友聊天
         {
             int account = msg.at("account");
             int fd = getFriendFd(account);
@@ -125,7 +125,7 @@ int Session::handleMsg(json msg)
             break;
         }
         
-        case cmd_group_create:
+        case cmd_group_create:  //群创建
         {
             string account = msg.at("account");
             string groupname = msg.at("groupName");
@@ -133,14 +133,14 @@ int Session::handleMsg(json msg)
             break;
         }
         
-        case cmd_group_search:
+        case cmd_group_search:  //群搜索
         {
             string searchInfo = msg.at("search-info");
             CommandHandler::GroupSearch(searchInfo, this);
             break;
         }
         
-        case cmd_group_join_request:
+        case cmd_group_join_request:    //加入群
         {
             int account = msg.at("account");//group account
             int sender = msg.at("sender");//request sender
@@ -149,7 +149,7 @@ int Session::handleMsg(json msg)
             CommandHandler::GroupJoinReguest(info,account, groupname, msg.at("msg"),this);
             break;
         }
-        case cmd_group_join_response:
+        case cmd_group_join_response:   //加群响应
         {
             string name = msg.at("name");
             int account = msg.at("account");//group account
@@ -170,14 +170,14 @@ int Session::handleMsg(json msg)
             break;
         }
         
-        case cmd_group_list:
+        case cmd_group_list:        //群列表
         {
             int account = msg.at("account");
             CommandHandler::GroupList(account, this);
             break;
         }
         
-        case cmd_group_chat:
+        case cmd_group_chat:        //群聊天
         {
             int account = msg.at("account");
             vector<int> friendList = getGroupMember(account);
@@ -193,28 +193,28 @@ int Session::handleMsg(json msg)
             sendMsg(fds, msg);
             break;
         }
-        case cmd_group_member_list:
+        case cmd_group_member_list:     //群成员
         {
             int account = msg.at("groupAccount");
             CommandHandler::GroupMemberList(account, this);
             break;
         }
         
-        case cmd_group_member_add:
+        case cmd_group_member_add:  //群增加成员
         {
             string account = msg.at("account");
             string groupname = msg.at("groupname");
             //CommandHandler::GroupMemberAdd(stoi(account), groupname, this);
             break;
         }
-        case cmd_group_member_del:
+        case cmd_group_member_del:      //群删除成员
         {
             string account = msg.at("account");
             string groupname = msg.at("groupname");
             //CommandHandler::GroupMemberDel(stoi(account), groupname, this);
             break;
         }
-        case cmd_set_icon:
+        case cmd_set_icon:  //设置头像
         {
             int account = msg.at("account");
             string icon = msg.at("icon");
@@ -298,7 +298,7 @@ json Session::recvMsg()
 
     while (1)
     {
-        int res = recv(m_socket, buffer, 4, 0);
+        int res = recv(m_socket, buffer, 4, 0); //读取4字节数据
         if (res > 0)
             break;
         if (res <= 0)
@@ -310,18 +310,18 @@ json Session::recvMsg()
         }
     }
 
-    memcpy(&len, buffer, 4); // 使用memcpy从字节转换为整数
+    memcpy(&len, buffer, 4); // 使用memcpy从字节转换为整数， 很明显 每个json字符串前还有4个字节 告诉接收端这次json的长度
 
     char *msg = new char[len + 1];
-    memset(msg, 0, len + 1);
-    recv(m_socket, msg, len, MSG_WAITALL);
+    memset(msg, 0, len + 1);            
+    recv(m_socket, msg, len, MSG_WAITALL); //读取json数据
 
     std::cout << "rsvlen = " << std::to_string(len) << std::endl;
     std::cout << "rsvmsg = " << msg << std::endl;
 
     try
     {
-        j = json::parse(msg);
+        j = json::parse(msg); //反序列化
     }
     catch (nlohmann::json_abi_v3_11_2::detail::parse_error &e)
     {

@@ -1,2 +1,0 @@
-/opt/rh/devtoolset-8/root/usr/bin/ar qc libsqlite3.a CMakeFiles/sqlite3.dir/sqlite3.c.o
-/opt/rh/devtoolset-8/root/usr/bin/ranlib libsqlite3.a
